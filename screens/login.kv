@@ -1,0 +1,129 @@
+<LoginScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        # ── Top brand strip (primary color) ──────────────────────────────
+        MDBoxLayout:
+            id: hero_box
+            orientation: "vertical"
+            size_hint_y: None
+            height: "260dp"
+            md_bg_color: app.theme_cls.primaryColor
+            padding: "32dp", "40dp", "32dp", "24dp"
+            spacing: "10dp"
+            opacity: 0
+            Widget:
+
+            MDLabel:
+                text: "NeptuneAMS"
+                halign: "center"
+                font_style: "Display"
+                role: "small"
+                bold: True
+                adaptive_height: True
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 1
+
+            MDLabel:
+                text: "Teacher Portal"
+                halign: "center"
+                font_style: "Body"
+                role: "large"
+                adaptive_height: True
+                theme_text_color: "Custom"
+                text_color: 1, 1, 1, 0.75
+            Widget:
+
+        # ── Form area ─────────────────────────────────────────────────────
+        MDScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                padding: "28dp", "32dp", "28dp", "16dp"
+                spacing: "16dp"
+
+                MDLabel:
+                    text: "Sign in to continue"
+                    font_style: "Title"
+                    role: "large"
+                    bold: True
+                    adaptive_height: True
+
+                MDLabel:
+                    text: "Enter your school credentials below"
+                    font_style: "Body"
+                    role: "medium"
+                    theme_text_color: "Secondary"
+                    adaptive_height: True
+
+                Widget:
+                    size_hint_y: None
+                    height: "8dp"
+
+                MDBoxLayout:
+                    id: form_box
+                    orientation: "vertical"
+                    adaptive_height: True
+                    spacing: "14dp"
+                    opacity: 0
+
+                    MDTextField:
+                        id: slug_field
+                        mode: "outlined"
+
+                        MDTextFieldLeadingIcon:
+                            icon: "email-outline"
+
+                        MDTextFieldHintText:
+                            text: "School Slug (e.g marryhill)"
+
+                    MDTextField:
+                        id: email_field
+                        mode: "outlined"
+
+                        MDTextFieldLeadingIcon:
+                            icon: "email-outline"
+
+                        MDTextFieldHintText:
+                            text: "Email address"
+
+                    MDTextField:
+                        id: password_field
+                        mode: "outlined"
+                        password: True
+                        on_text_validate: root.do_login()
+
+                        MDTextFieldLeadingIcon:
+                            icon: "lock-outline"
+
+                        MDTextFieldHintText:
+                            text: "Password"
+
+                Widget:
+                    size_hint_y: None
+                    height: "8dp"
+
+                MDBoxLayout:
+                    id: login_btn
+                    orientation: "horizontal"
+                    adaptive_height: True
+                    spacing: "20dp"
+                    opacity: 0
+
+                    MDButton:
+                        style: "filled"
+                        size_hint_x: 1
+                        on_release: root.do_login()
+                        disabled: False
+
+                        MDButtonText:
+                            text: "Sign In"
+
+                    MDCircularProgressIndicator:
+                        id: spinner
+                        size_hint: None, None
+                        size: "40dp", "40dp"
+                        active: False
+                        pos_hint: {"center_y": 0.5}

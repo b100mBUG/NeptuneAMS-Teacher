@@ -1,0 +1,171 @@
+#:import dp kivy.metrics.dp
+
+# ── Recycled student row ───────────────────────────────────────────────────────
+<StudentRowItem>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(73)          # 72dp row + 1dp divider
+
+    MDCard:
+        orientation: "horizontal"
+        style: "outlined"
+        radius: [0]
+        padding: dp(16), dp(14)
+        spacing: dp(14)
+        size_hint_y: None
+        height: dp(72)
+        ripple_behavior: True
+        md_bg_color: 0, 0, 0, 0
+
+        MDIcon:
+            icon: "account-circle"
+            font_size: "40sp"
+            theme_text_color: "Primary"
+            size_hint: None, None
+            size: dp(40), dp(40)
+            pos_hint: {"center_y": 0.5}
+
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            size_hint_x: 1
+            pos_hint: {"center_y": 0.5}
+            spacing: dp(2)
+
+            MDLabel:
+                text: root.student_name
+                font_style: "Body"
+                role: "large"
+                bold: True
+                adaptive_height: True
+
+            MDLabel:
+                text: root.student_adm
+                font_style: "Body"
+                role: "small"
+                theme_text_color: "Secondary"
+                adaptive_height: True
+
+        MDIcon:
+            icon: "chevron-right"
+            theme_text_color: "Secondary"
+            size_hint: None, None
+            size: dp(24), dp(24)
+            pos_hint: {"center_y": 0.5}
+
+    MDDivider:
+
+
+# ── Main screen ───────────────────────────────────────────────────────────────
+<StudentsScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release: root.go_back()
+            MDTopAppBarTitle:
+                text: "Students"
+            MDTopAppBarTrailingButtonContainer:
+                MDLabel:
+                    id: count_label
+                    text: ""
+                    font_style: "Body"
+                    role: "medium"
+                    theme_text_color: "Secondary"
+                    adaptive_size: True
+                    pos_hint: {"center_y": 0.5}
+                    padding: "0dp", "0dp", "8dp", "0dp"
+
+        # ── Search bar ────────────────────────────────────────────────
+        MDBoxLayout:
+            size_hint_y: None
+            height: "68dp"
+            padding: "12dp", "8dp"
+            md_bg_color: app.theme_cls.surfaceContainerColor
+
+            MDTextField:
+                mode: "outlined"
+                on_text: root.on_search(self.text)
+                MDTextFieldLeadingIcon:
+                    icon: "magnify"
+                MDTextFieldHintText:
+                    text: "Search students…"
+
+        # ── Loading spinner ───────────────────────────────────────────
+        MDBoxLayout:
+            id: spinner_box
+            size_hint_y: None
+            height: "56dp"
+            Widget:
+            MDCircularProgressIndicator:
+                id: spinner
+                size_hint: None, None
+                size: "40dp", "40dp"
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                active: True
+            Widget:
+
+        # ── Student list (RecycleView) ─────────────────────────────────
+        RecycleView:
+            id: student_rv
+            viewclass: "StudentRowItem"
+            scroll_type: ["bars", "content"]
+            bar_width: dp(4)
+
+            RecycleBoxLayout:
+                orientation: "vertical"
+                default_size: None, dp(73)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+
+    MDNavigationLayout:
+
+        # ── Student Analysis Bottom Sheet ─────────────────────────
+        MDBottomSheet:
+            id: student_sheet
+            sheet_type: "modal"
+            close_on_click: True
+            enable_swiping: True
+
+            MDBottomSheetDragHandle:
+                MDBottomSheetDragHandleTitle:
+                    id: sheet_student_name
+                    text: ""
+                    font_style: "Title"
+                    role: "large"
+                    bold: True
+                    adaptive_height: True
+
+                MDBottomSheetDragHandleButton:
+                    icon: "close"
+                    pos_hint: {"center_y": 0.5}
+                    on_release: root.close_sheet()
+
+            # ── Sheet spinner ─────────────────────────────────────
+            MDBoxLayout:
+                id: sheet_spinner_box
+                size_hint_y: None
+                height: "0dp"
+                MDCircularProgressIndicator:
+                    id: sheet_spinner
+                    size_hint: None, None
+                    size: "36dp", "36dp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                    active: False
+
+            # ── Sheet scrollable content ──────────────────────────
+            MDScrollView:
+                size_hint_y: 1
+
+                MDBoxLayout:
+                    id: sheet_content
+                    orientation: "vertical"
+                    adaptive_height: True
+                    spacing: "0dp"

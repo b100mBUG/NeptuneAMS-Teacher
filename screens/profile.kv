@@ -1,0 +1,825 @@
+#:import dp kivy.metrics.dp
+
+<ClassBreakdownRow>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: "56dp"
+
+    MDBoxLayout:
+        orientation: "horizontal"
+        padding: "16dp", "0dp"
+        spacing: "8dp"
+        size_hint_y: None
+        height: "55dp"
+
+        MDLabel:
+            text: root.class_name
+            font_style: "Body"
+            role: "medium"
+            bold: True
+            size_hint_x: 0.35
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+
+        MDLabel:
+            text: root.total_text
+            font_style: "Body"
+            role: "small"
+            halign: "center"
+            size_hint_x: 0.16
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+            theme_text_color: "Secondary"
+
+        MDLabel:
+            text: root.present_text
+            font_style: "Body"
+            role: "small"
+            halign: "center"
+            size_hint_x: 0.16
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+            theme_text_color: "Custom"
+            text_color: 0.13, 0.69, 0.3, 1
+
+        MDLabel:
+            text: root.absent_text
+            font_style: "Body"
+            role: "small"
+            halign: "center"
+            size_hint_x: 0.16
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+            theme_text_color: "Custom"
+            text_color: 0.83, 0.18, 0.18, 1
+
+        MDLabel:
+            text: root.rate_text
+            font_style: "Body"
+            role: "small"
+            bold: True
+            halign: "right"
+            size_hint_x: 0.17
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+
+    MDDivider:
+
+
+<WeekRow>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: "44dp"
+
+    MDBoxLayout:
+        orientation: "horizontal"
+        padding: "16dp", "0dp"
+        spacing: "12dp"
+        size_hint_y: None
+        height: "43dp"
+
+        MDLabel:
+            text: root.week_label
+            font_style: "Body"
+            role: "small"
+            size_hint_x: None
+            width: "80dp"
+            theme_text_color: "Secondary"
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+
+        MDBoxLayout:
+            size_hint_x: 1
+            pos_hint: {"center_y": 0.5}
+            size_hint_y: None
+            height: "12dp"
+
+            canvas.before:
+                Color:
+                    rgba: app.theme_cls.surfaceContainerHighColor
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [6]
+                Color:
+                    rgba: app.theme_cls.primaryColor
+                RoundedRectangle:
+                    pos: self.pos
+                    size: min(root.bar_width, self.width), self.height
+                    radius: [6]
+
+        MDLabel:
+            text: root.count_text
+            font_style: "Body"
+            role: "small"
+            bold: True
+            size_hint_x: None
+            width: "36dp"
+            halign: "right"
+            adaptive_height: True
+            pos_hint: {"center_y": 0.5}
+
+    MDDivider:
+
+
+<ProfileScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release: root.go_back()
+            MDTopAppBarTitle:
+                text: "Profile"
+
+        MDScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+
+                # ── Header band ───────────────────────────────────────────
+                MDBoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "200dp"
+                    md_bg_color: app.theme_cls.primaryContainerColor
+                    spacing: "8dp"
+                    padding: "24dp", "24dp", "24dp", "16dp"
+
+                    Widget:
+
+                    MDIcon:
+                        icon: "human-male-board"
+                        font_size: "72sp"
+                        pos_hint: {"center_x": .5}
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: app.theme_cls.onPrimaryContainerColor
+
+                    MDLabel:
+                        id: profile_name
+                        text: "—"
+                        halign: "center"
+                        font_style: "Title"
+                        role: "large"
+                        bold: True
+                        adaptive_height: True
+                        theme_text_color: "Custom"
+                        text_color: app.theme_cls.onPrimaryContainerColor
+
+                    MDLabel:
+                        id: profile_email
+                        text: "—"
+                        halign: "center"
+                        font_style: "Body"
+                        role: "medium"
+                        adaptive_height: True
+                        theme_text_color: "Custom"
+                        text_color: app.theme_cls.onPrimaryContainerColor
+
+                    Widget:
+
+                # ── Settings rows ─────────────────────────────────────────
+                MDBoxLayout:
+                    orientation: "vertical"
+                    adaptive_height: True
+                    padding: "0dp", "8dp"
+
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "56dp"
+                        padding: "20dp", "0dp"
+                        spacing: "16dp"
+
+                        MDIcon:
+                            icon: "google-classroom"
+                            theme_text_color: "Primary"
+                            size_hint: None, None
+                            size: "24dp", "24dp"
+                            pos_hint: {"center_y": 0.5}
+
+                        MDLabel:
+                            id: profile_class
+                            text: "Class: —"
+                            font_style: "Body"
+                            role: "large"
+                            adaptive_height: True
+                            size_hint_x: 1
+                            pos_hint: {"center_y": 0.5}
+
+                    MDDivider:
+
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        size_hint_y: None
+                        height: "56dp"
+                        padding: "20dp", "0dp"
+                        spacing: "16dp"
+                        on_touch_down: root._on_theme_row_touch(*args)
+
+                        MDIcon:
+                            icon: "palette-outline"
+                            theme_text_color: "Primary"
+                            size_hint: None, None
+                            size: "24dp", "24dp"
+                            pos_hint: {"center_y": 0.5}
+
+                        MDLabel:
+                            text: "App Theme"
+                            font_style: "Body"
+                            role: "large"
+                            adaptive_height: True
+                            size_hint_x: 1
+                            pos_hint: {"center_y": 0.5}
+
+                        MDIcon:
+                            icon: "chevron-right"
+                            theme_text_color: "Secondary"
+                            size_hint: None, None
+                            size: "24dp", "24dp"
+                            pos_hint: {"center_y": 0.5}
+
+                    MDDivider:
+
+                    Widget:
+                        size_hint_y: None
+                        height: "8dp"
+
+                    MDBoxLayout:
+                        padding: "16dp", "0dp"
+                        adaptive_height: True
+
+                        MDButton:
+                            style: "outlined"
+                            size_hint_x: 1
+                            on_release: root.do_logout()
+                            MDButtonIcon:
+                                icon: "logout"
+                            MDButtonText:
+                                text: "Sign Out"
+
+                # ── Analysis section ──────────────────────────────────────
+                MDBoxLayout:
+                    orientation: "vertical"
+                    adaptive_height: True
+                    padding: "16dp", "16dp"
+                    spacing: "16dp"
+
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        adaptive_height: True
+                        spacing: "8dp"
+
+                        MDIcon:
+                            icon: "chart-bar"
+                            font_size: "22sp"
+                            theme_text_color: "Primary"
+                            size_hint: None, None
+                            size: "24dp", "24dp"
+                            pos_hint: {"center_y": 0.5}
+
+                        MDLabel:
+                            text: "My Activity Analysis"
+                            font_style: "Title"
+                            role: "large"
+                            bold: True
+                            adaptive_height: True
+                            size_hint_x: 1
+                            pos_hint: {"center_y": 0.5}
+
+                    # Range picker
+                    MDBoxLayout:
+                        orientation: "horizontal"
+                        adaptive_height: True
+                        spacing: "8dp"
+
+                        MDButton:
+                            style: "tonal"
+                            size_hint_x: 1
+                            size_hint_y: None
+                            height: "36dp"
+                            on_release: root.change_range(30)
+                            MDButtonText:
+                                text: "30 days"
+
+                        MDButton:
+                            style: "tonal"
+                            size_hint_x: 1
+                            size_hint_y: None
+                            height: "36dp"
+                            on_release: root.change_range(90)
+                            MDButtonText:
+                                text: "90 days"
+
+                        MDButton:
+                            style: "tonal"
+                            size_hint_x: 1
+                            size_hint_y: None
+                            height: "36dp"
+                            on_release: root.change_range(180)
+                            MDButtonText:
+                                text: "6 months"
+
+                    MDLabel:
+                        id: lbl_period
+                        text: "—"
+                        font_style: "Body"
+                        role: "small"
+                        theme_text_color: "Secondary"
+                        adaptive_height: True
+
+                    # Spinner
+                    AnchorLayout:
+                        anchor_x: "center"
+                        size_hint_y: None
+                        height: "48dp"
+                        MDCircularProgressIndicator:
+                            id: analysis_spinner
+                            size_hint: None, None
+                            size: "36dp", "36dp"
+                            active: False
+                            opacity: 0
+
+                    # All analysis content
+                    MDBoxLayout:
+                        id: analysis_content
+                        orientation: "vertical"
+                        adaptive_height: True
+                        spacing: "16dp"
+                        opacity: 0
+
+                        # ── Stat cards ────────────────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "16dp"
+                            spacing: "12dp"
+                            adaptive_height: True
+
+                            MDLabel:
+                                text: "Marking Overview"
+                                font_style: "Title"
+                                role: "medium"
+                                bold: True
+                                adaptive_height: True
+
+                            MDGridLayout:
+                                cols: 3
+                                adaptive_height: True
+                                spacing: "8dp"
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "12dp"
+                                    adaptive_height: True
+
+                                    MDLabel:
+                                        id: lbl_total
+                                        text: "—"
+                                        font_style: "Headline"
+                                        role: "small"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+
+                                    MDLabel:
+                                        text: "Total"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "12dp"
+                                    adaptive_height: True
+                                    md_bg_color: 0.13, 0.69, 0.3, 0.15
+
+                                    MDLabel:
+                                        id: lbl_present
+                                        text: "—"
+                                        font_style: "Headline"
+                                        role: "small"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+                                        theme_text_color: "Custom"
+                                        text_color: 0.13, 0.69, 0.3, 1
+
+                                    MDLabel:
+                                        text: "Present"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "12dp"
+                                    adaptive_height: True
+                                    md_bg_color: 0.83, 0.18, 0.18, 0.12
+
+                                    MDLabel:
+                                        id: lbl_absent
+                                        text: "—"
+                                        font_style: "Headline"
+                                        role: "small"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+                                        theme_text_color: "Custom"
+                                        text_color: 0.83, 0.18, 0.18, 1
+
+                                    MDLabel:
+                                        text: "Absent"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                            MDGridLayout:
+                                cols: 2
+                                adaptive_height: True
+                                spacing: "8dp"
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "12dp"
+                                    adaptive_height: True
+                                    md_bg_color: 0.95, 0.61, 0.07, 0.12
+
+                                    MDLabel:
+                                        id: lbl_late
+                                        text: "—"
+                                        font_style: "Title"
+                                        role: "large"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+                                        theme_text_color: "Custom"
+                                        text_color: 0.95, 0.61, 0.07, 1
+
+                                    MDLabel:
+                                        text: "Late"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "12dp"
+                                    adaptive_height: True
+
+                                    MDLabel:
+                                        id: lbl_excused
+                                        text: "—"
+                                        font_style: "Title"
+                                        role: "large"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+
+                                    MDLabel:
+                                        text: "Excused"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                        # ── Present rate bar ──────────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "16dp"
+                            spacing: "10dp"
+                            adaptive_height: True
+
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                adaptive_height: True
+
+                                MDLabel:
+                                    text: "Present Rate"
+                                    font_style: "Title"
+                                    role: "small"
+                                    bold: True
+                                    adaptive_height: True
+                                    size_hint_x: 1
+
+                                MDLabel:
+                                    id: lbl_present_rate
+                                    text: "—"
+                                    font_style: "Title"
+                                    role: "small"
+                                    bold: True
+                                    adaptive_height: True
+                                    halign: "right"
+                                    theme_text_color: "Primary"
+
+                            MDSlider:
+                                id: present_bar
+                                min: 0
+                                max: 1
+                                value: 0
+                                disabled: True
+                                size_hint_y: None
+                                height: "24dp"
+
+                        # ── Activity + notes ──────────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "16dp"
+                            spacing: "8dp"
+                            adaptive_height: True
+
+                            MDLabel:
+                                text: "Activity & Notes"
+                                font_style: "Title"
+                                role: "small"
+                                bold: True
+                                adaptive_height: True
+
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                adaptive_height: True
+                                spacing: "8dp"
+
+                                MDIcon:
+                                    icon: "calendar-check-outline"
+                                    theme_text_color: "Primary"
+                                    size_hint: None, None
+                                    size: "20dp", "20dp"
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDLabel:
+                                    id: lbl_active
+                                    text: "—"
+                                    font_style: "Body"
+                                    role: "medium"
+                                    adaptive_height: True
+
+                            MDLabel:
+                                id: lbl_activity_rate
+                                text: "—"
+                                font_style: "Body"
+                                role: "small"
+                                theme_text_color: "Secondary"
+                                adaptive_height: True
+
+                            MDDivider:
+
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                adaptive_height: True
+                                spacing: "8dp"
+
+                                MDIcon:
+                                    icon: "note-text-outline"
+                                    theme_text_color: "Primary"
+                                    size_hint: None, None
+                                    size: "20dp", "20dp"
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDBoxLayout:
+                                    orientation: "vertical"
+                                    adaptive_height: True
+
+                                    MDLabel:
+                                        id: lbl_notes
+                                        text: "—"
+                                        font_style: "Body"
+                                        role: "medium"
+                                        bold: True
+                                        adaptive_height: True
+
+                                    MDLabel:
+                                        id: lbl_notes_pct
+                                        text: "—"
+                                        font_style: "Body"
+                                        role: "small"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                        # ── Sessions by period ────────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "16dp"
+                            spacing: "12dp"
+                            adaptive_height: True
+
+                            MDLabel:
+                                text: "Sessions by Period"
+                                font_style: "Title"
+                                role: "small"
+                                bold: True
+                                adaptive_height: True
+
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                adaptive_height: True
+                                spacing: "12dp"
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "16dp"
+                                    adaptive_height: True
+                                    size_hint_x: 1
+
+                                    MDLabel:
+                                        id: lbl_morning
+                                        text: "—"
+                                        font_style: "Headline"
+                                        role: "small"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+
+                                    MDLabel:
+                                        text: "Morning"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                                MDCard:
+                                    style: "filled"
+                                    orientation: "vertical"
+                                    radius: [dp(12)]
+                                    padding: "16dp"
+                                    adaptive_height: True
+                                    size_hint_x: 1
+
+                                    MDLabel:
+                                        id: lbl_evening
+                                        text: "—"
+                                        font_style: "Headline"
+                                        role: "small"
+                                        bold: True
+                                        halign: "center"
+                                        adaptive_height: True
+
+                                    MDLabel:
+                                        text: "Evening"
+                                        font_style: "Label"
+                                        role: "small"
+                                        halign: "center"
+                                        theme_text_color: "Secondary"
+                                        adaptive_height: True
+
+                        # ── Per-class breakdown ───────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "0dp", "16dp", "0dp", "0dp"
+                            adaptive_height: True
+
+                            MDLabel:
+                                text: "Per-Class Breakdown"
+                                font_style: "Title"
+                                role: "small"
+                                bold: True
+                                adaptive_height: True
+                                padding: "16dp", "0dp"
+
+                            MDBoxLayout:
+                                orientation: "horizontal"
+                                size_hint_y: None
+                                height: "32dp"
+                                padding: "16dp", "0dp"
+                                md_bg_color: app.theme_cls.surfaceContainerLowestColor
+
+                                MDLabel:
+                                    text: "Class"
+                                    font_style: "Label"
+                                    role: "medium"
+                                    bold: True
+                                    size_hint_x: 0.35
+                                    theme_text_color: "Secondary"
+                                    adaptive_height: True
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDLabel:
+                                    text: "Total"
+                                    font_style: "Label"
+                                    role: "medium"
+                                    bold: True
+                                    halign: "center"
+                                    size_hint_x: 0.16
+                                    theme_text_color: "Secondary"
+                                    adaptive_height: True
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDLabel:
+                                    text: "Pres."
+                                    font_style: "Label"
+                                    role: "medium"
+                                    bold: True
+                                    halign: "center"
+                                    size_hint_x: 0.16
+                                    theme_text_color: "Secondary"
+                                    adaptive_height: True
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDLabel:
+                                    text: "Abs."
+                                    font_style: "Label"
+                                    role: "medium"
+                                    bold: True
+                                    halign: "center"
+                                    size_hint_x: 0.16
+                                    theme_text_color: "Secondary"
+                                    adaptive_height: True
+                                    pos_hint: {"center_y": 0.5}
+
+                                MDLabel:
+                                    text: "Rate"
+                                    font_style: "Label"
+                                    role: "medium"
+                                    bold: True
+                                    halign: "right"
+                                    size_hint_x: 0.17
+                                    theme_text_color: "Secondary"
+                                    adaptive_height: True
+                                    pos_hint: {"center_y": 0.5}
+
+                            MDBoxLayout:
+                                id: class_rv_box
+                                size_hint_y: None
+                                height: "56dp"
+
+                                MDRecycleView:
+                                    id: class_rv
+                                    viewclass: "ClassBreakdownRow"
+                                    RecycleBoxLayout:
+                                        orientation: "vertical"
+                                        default_size: None, "56dp"
+                                        default_size_hint: 1, None
+                                        size_hint_y: None
+                                        height: self.minimum_height
+
+                        # ── Weekly trend ──────────────────────────────────
+                        MDCard:
+                            style: "elevated"
+                            orientation: "vertical"
+                            radius: [dp(16)]
+                            padding: "0dp", "16dp", "0dp", "8dp"
+                            adaptive_height: True
+
+                            MDLabel:
+                                text: "Weekly Marking Trend"
+                                font_style: "Title"
+                                role: "small"
+                                bold: True
+                                adaptive_height: True
+                                padding: "16dp", "0dp"
+
+                            MDBoxLayout:
+                                id: week_rv_box
+                                size_hint_y: None
+                                height: "44dp"
+
+                                MDRecycleView:
+                                    id: week_rv
+                                    viewclass: "WeekRow"
+                                    RecycleBoxLayout:
+                                        orientation: "vertical"
+                                        default_size: None, "44dp"
+                                        default_size_hint: 1, None
+                                        size_hint_y: None
+                                        height: self.minimum_height
+
+                Widget:
+                    size_hint_y: None
+                    height: "24dp"

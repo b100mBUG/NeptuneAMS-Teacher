@@ -1,0 +1,175 @@
+#:import dp kivy.metrics.dp
+
+# ── Recycled attendance row ────────────────────────────────────────────────────
+<AttendanceRowItem>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(73)
+
+    MDBoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: dp(72)
+        padding: dp(16), dp(14), dp(12), dp(14)
+        spacing: dp(12)
+
+        MDIcon:
+            icon: "account-circle"
+            font_size: "42sp"
+            theme_text_color: "Primary"
+            size_hint: None, None
+            size: dp(42), dp(42)
+            pos_hint: {"center_y": 0.5}
+
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            size_hint_x: 1
+            pos_hint: {"center_y": 0.5}
+            spacing: dp(1)
+
+            MDLabel:
+                text: root.student_name
+                font_style: "Body"
+                role: "large"
+                bold: True
+                shorten: True
+                shorten_from: "right"
+                adaptive_height: True
+
+            MDLabel:
+                text: root.student_adm
+                font_style: "Body"
+                role: "small"
+                theme_text_color: "Secondary"
+                shorten: True
+                shorten_from: "right"
+                adaptive_height: True
+
+        # P / A / L / E buttons — declared in KV so on_kv_post can find them
+        MDBoxLayout:
+            orientation: "horizontal"
+            adaptive_size: True
+            spacing: dp(4)
+            pos_hint: {"center_y": 0.5}
+
+            MDButton:
+                id: btn_p
+                style: "text"
+                MDButtonText:
+                    text: "P"
+
+            MDButton:
+                id: btn_a
+                style: "text"
+                MDButtonText:
+                    text: "A"
+
+            MDButton:
+                id: btn_l
+                style: "text"
+                MDButtonText:
+                    text: "L"
+
+            MDButton:
+                id: btn_e
+                style: "text"
+                MDButtonText:
+                    text: "E"
+
+    MDDivider:
+
+
+# ── Main screen ────────────────────────────────────────────────────────────────
+<AttendanceScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_release: root.go_back()
+            MDTopAppBarTitle:
+                id: period_label
+                text: "Attendance"
+
+        # ── Summary strip ─────────────────────────────────────────────────
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "64dp"
+            padding: "16dp", "8dp"
+            md_bg_color: app.theme_cls.surfaceContainerLowColor
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                size_hint_x: 1
+                pos_hint: {"center_y": 0.5}
+
+                MDLabel:
+                    id: summary_present
+                    text: "— present"
+                    font_style: "Title"
+                    role: "medium"
+                    bold: True
+                    adaptive_height: True
+                    theme_text_color: "Primary"
+
+                MDLabel:
+                    id: summary_total
+                    text: "of — students"
+                    font_style: "Body"
+                    role: "small"
+                    theme_text_color: "Secondary"
+                    adaptive_height: True
+
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_size: True
+                spacing: "6dp"
+                pos_hint: {"center_y": 0.5}
+
+                MDButton:
+                    style: "tonal"
+                    on_release: root.mark_all("present")
+                    MDButtonText:
+                        text: "All Present"
+
+                MDButton:
+                    style: "text"
+                    on_release: root.mark_all("absent")
+                    MDButtonText:
+                        text: "All Absent"
+
+        # ── Spinner ───────────────────────────────────────────────────────
+        MDBoxLayout:
+            id: spinner_box
+            size_hint_y: None
+            height: "56dp"
+            Widget:
+            MDCircularProgressIndicator:
+                id: spinner
+                size_hint: None, None
+                size: "40dp", "40dp"
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                active: True
+            Widget:
+
+        # ── Attendance list (RecycleView) ─────────────────────────────────
+        RecycleView:
+            id: attendance_rv
+            viewclass: "AttendanceRowItem"
+            scroll_type: ["bars", "content"]
+            bar_width: dp(4)
+
+            RecycleBoxLayout:
+                orientation: "vertical"
+                default_size: None, dp(73)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
