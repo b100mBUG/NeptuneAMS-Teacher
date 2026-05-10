@@ -2,7 +2,7 @@ import os
 os.environ.setdefault("KIVY_ORIENTATION", "portrait")
 
 from kivy.core.window import Window
-Window.size = (400, 800)
+#Window.size = (400, 800)
 
 # Register all KivyMD widgets used in .kv files before loading screens
 from kivymd.app import MDApp

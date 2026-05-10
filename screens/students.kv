@@ -37,12 +37,16 @@
                 font_style: "Body"
                 role: "large"
                 bold: True
+                shorten: True
+                shorten_from: "right"
                 adaptive_height: True
 
             MDLabel:
                 text: root.student_adm
                 font_style: "Body"
                 role: "small"
+                shorten: True
+                shorten_from: "right"
                 theme_text_color: "Secondary"
                 adaptive_height: True
 
@@ -71,11 +75,15 @@
                     on_release: root.go_back()
             MDTopAppBarTitle:
                 text: "Students"
+                shorten: True
+                shorten_from: "right"
             MDTopAppBarTrailingButtonContainer:
                 MDLabel:
                     id: count_label
                     text: ""
                     font_style: "Body"
+                    shorten: True
+                    shorten_from: "right"
                     role: "medium"
                     theme_text_color: "Secondary"
                     adaptive_size: True
